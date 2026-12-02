@@ -338,9 +338,15 @@ Os acionamentos configurados são:
 - Pull request destinado à branch `main`.
 - Acionamento manual pelo evento `workflow_dispatch`.
 
-A validação inicial da integração contínua utilizou os seis testes de login. Posteriormente, foram incluídos os cinco testes de catálogo e os seis de carrinho, totalizando 17 testes aprovados na execução do PR #8.
+A validação inicial da integração contínua utilizou os seis testes de login. Com a inclusão dos cinco testes de catálogo e dos seis de carrinho, a cobertura automatizada passou a contemplar 17 casos, aprovados na execução do PR #8.
 
-O workflow se chama Testes E2E - SauceDemo. O identificador do job permanece login porque esse é o check obrigatório configurado na proteção da main. Apesar do nome, o job executa as três suítes. O artefato de screenshots de falhas se chama e2e-failure-screenshots.
+A inclusão dos sete testes de checkout ampliou esse total para 24 casos automatizados, cuja execução conjunta foi validada no PR #11.
+
+O workflow se chama `Testes E2E - SauceDemo`. O identificador do job permanece `login` porque esse é o check obrigatório configurado na proteção da branch `main`.
+
+Apesar do nome, o job executa as quatro suítes de testes: login, catálogo, carrinho e checkout.
+
+O artefato destinado ao armazenamento de screenshots de falhas se chama `e2e-failure-screenshots`.
 
 ### Falha controlada no PR #1
 
@@ -362,6 +368,39 @@ A falha foi introduzida no teste para validar o processo de integração contín
 - [Falha controlada no CI](../evidence/cypress/04-login-github-actions-falha-controlada.png).
 - [Aprovação após restauração](../evidence/cypress/05-login-github-actions-pr-restaurado.png).
 - [Acionamento manual no GitHub Actions](../evidence/cypress/06-login-github-actions-manual.png).
+
+### Manutenção de dependências e validação pós-merge | 01/12/2026
+
+A manutenção realizada no PR #12 corrigiu vulnerabilidades nas dependências transitivas `cross-spawn` e `ws` e atualizou o Cypress de 16.2.1 para 16.5.0.
+
+Durante a validação inicial, foi observada a interrupção da execução conjunta das suítes no Chrome 158, com a mensagem `* is not a valid URL`.
+
+A falha foi reproduzida com as dependências anteriores à correção de segurança. A atualização do Cypress eliminou o comportamento observado nas execuções posteriores.
+
+**Validação após o merge na main:**
+
+| Indicador | Resultado |
+|---|---|
+| Ambiente | GitHub Actions, Linux |
+| Navegador | Chrome 158, headless |
+| Cypress | 16.5.0 |
+| Suítes executadas | 4 |
+| Testes executados | 24 |
+| Aprovados | 24 |
+| Reprovados | 0 |
+| Vulnerabilidades identificadas pelo npm audit | 0 |
+| Resultado do workflow | Aprovado |
+
+A execução confirma a aprovação dos 24 testes automatizados nas condições registradas. Não amplia a cobertura funcional nem demonstra compatibilidade com outros navegadores.
+
+**Evidências:**
+
+- [PR #12](https://github.com/leesaeny/saucedemo-qa-portfolio/pull/12).
+- [Execução inicial com falha](https://github.com/leesaeny/saucedemo-qa-portfolio/actions/runs/46771563001).
+- [Execução aprovada no PR](https://github.com/leesaeny/saucedemo-qa-portfolio/actions/runs/46774139804).
+- [Execução aprovada após o merge na main](https://github.com/leesaeny/saucedemo-qa-portfolio/actions/runs/46775043490).
+
+A investigação detalhada será registrada em [Manutenção de dependências](manutencao-dependencias.md).
 
 ## 8. Alcance dos resultados
 

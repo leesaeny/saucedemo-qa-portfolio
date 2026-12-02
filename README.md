@@ -32,7 +32,7 @@ O Jira e o Zephyr Scale organizam as atividades, os casos e as execuções. Os d
 |---|---|
 | Jira | Planejamento, acompanhamento e registro de defeitos |
 | Zephyr Scale | Gerenciamento de casos, ciclos e execuções |
-| Cypress 16.2.1 | Automação de testes funcionais E2E |
+| Cypress 16.5.0 | Automação de testes funcionais E2E |
 | JavaScript | Implementação dos testes e das verificações |
 | Node.js e npm | Ambiente de execução e gerenciamento de dependências |
 | GitHub Actions | Execução automatizada dos testes no CI |
@@ -120,6 +120,27 @@ No checkout, cada teste prepara o carrinho com uma Sauce Labs Backpack. A suíte
 A execução conjunta das quatro suítes teve 24 testes aprovados em Chrome headless local e no GitHub Actions no [PR #11](https://github.com/leesaeny/saucedemo-qa-portfolio/pull/11).
 
 O detalhamento por funcionalidade, ambiente e modo de execução está na [documentação de automação e CI](docs/automacao-e-ci.md).
+
+### Manutenção de dependências e segurança | 01/12/2026
+
+Durante uma auditoria de dependências, foram identificadas duas vulnerabilidades em pacotes transitivos utilizados pelo Cypress.
+
+A manutenção envolveu a correção das vulnerabilidades, a investigação de uma falha na execução conjunta das suítes no Chrome 158 e a atualização do Cypress para a versão 16.5.0.
+
+A correção foi validada localmente, no pull request e após o merge na branch main.
+
+| Indicador | Resultado |
+|---|---:|
+| Vulnerabilidades após a correção | 0 |
+| Testes automatizados aprovados no CI | 24/24 |
+| Taxa de aprovação | 100% |
+| Casos de teste modificados | 0 |
+
+**Documentação e evidências:**
+
+- [Relatório técnico de manutenção de dependências](docs/manutencao-dependencias.md).
+- [Pull Request #12](https://github.com/leesaeny/saucedemo-qa-portfolio/pull/12).
+- [Execução aprovada após o merge](https://github.com/leesaeny/saucedemo-qa-portfolio/actions/runs/46775043490).
 
 ### Execução conjunta dos 17 testes
 
