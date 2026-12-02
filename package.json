@@ -3,13 +3,11 @@
   "version": "1.0.0",
   "description": "Portfólio de QA com testes manuais e automatizados do SauceDemo",
   "main": "index.js",
-
   "scripts": {
     "test": "cypress run",
     "test:e2e": "cypress run --browser chrome",
     "test:e2e:open": "cypress open"
   },
-
   "repository": {
     "type": "git",
     "url": "git+https://github.com/leesaeny/saucedemo-qa-portfolio.git"
@@ -21,6 +19,9 @@
   },
   "homepage": "https://github.com/leesaeny/saucedemo-qa-portfolio#readme",
   "devDependencies": {
-    "cypress": "^16.2.1"
+    "cypress": "16.5.0"
+  },
+  "allowScripts": {
+    "cypress@16.5.0": true
   }
 }
